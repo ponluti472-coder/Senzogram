@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<title>Senzogram</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0E0E10"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Senzogram"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👗</text></svg>">
+<title>Senzogram</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="app-icon.svg"><meta name="theme-color" content="#0E0E10"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Senzogram"><link rel="icon" type="image/svg+xml" href="app-icon.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;800&display=swap">
 <style>
 :root,#phone[data-theme=dark]{--bg:#0E0E10;--card:#17171A;--card2:#232327;--tx:#F5F3EE;--mu:#A8A39B;--ac:#C6FF3D;--ln:#3A3A40;--gb:rgba(255,255,255,.18);--gb2:rgba(255,255,255,.06);--gl:rgba(255,255,255,.22);--ph:#3A3A40;--acf:#C6FF3D;--gsh:0 8px 32px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25);color-scheme:dark}
 #phone[data-theme=light]{--bg:#EEEBE4;--card:#FFFFFF;--card2:#ECEAE4;--tx:#18181B;--mu:#6B665E;--ln:#D4D0C8;--ac:#4F8A10;--acf:#B4E83F;--gb:rgba(255,255,255,.62);--gb2:rgba(255,255,255,.3);--gl:rgba(255,255,255,.85);--ph:#D4D0C8;--gsh:0 10px 30px rgba(60,45,30,.2),0 1px 3px rgba(0,0,0,.1),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(0,0,0,.06);color-scheme:light}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#050506;font-family:Inter,Arial,sans-serif}
-body{display:flex;align-items:center;justify-content:center;background:radial-gradient(900px 500px at 20% 10%,rgba(198,255,61,.08),transparent),radial-gradient(800px 500px at 85% 90%,rgba(120,90,255,.1),transparent),#050506}
+body{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(900px 500px at 20% 10%,rgba(198,255,61,.08),transparent),radial-gradient(800px 500px at 85% 90%,rgba(120,90,255,.1),transparent),#050506;overscroll-behavior:none}
 #phone{position:relative;width:min(100vw,390px);height:min(100dvh,844px);overflow:hidden;background:var(--bg);color:var(--tx);isolation:isolate}
 @media(min-width:431px) and (min-height:860px){#phone{border-radius:44px;box-shadow:0 0 0 10px #1a1a1e,0 40px 100px rgba(0,0,0,.7)}}
 button{font-family:inherit;cursor:pointer;color:inherit;transition:transform .15s ease,filter .15s ease,box-shadow .15s ease,background .2s}
@@ -196,5 +196,5 @@ function shuffle(){const g=$('#sg');if(!g)return;const ids=P.map(p=>p.id).sort((
 function logout(){S.user=null;S.hist=[];S.st=[{}];show('feed',{},'t');toast('Вы вышли')}
 function setTheme(k){S.theme=k;const d=k=='auto'?(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'):k;ph.dataset.theme=d;document.querySelectorAll('.th_').forEach(b=>b.classList.toggle('s',b.dataset.k==k));const sg=$('#seg');sg&&sg.style.setProperty('--i',['dark','light','auto'].indexOf(k))}
 navInit();setTheme('dark');show('feed');
-if(window.visualViewport){const vv=visualViewport,f=()=>{document.body.style.height=vv.height+'px';ph.style.height=Math.min(vv.height,844)+'px';scrollTo(0,0);const m=$('#ms');m&&(m.scrollTop=m.scrollHeight)};vv.addEventListener('resize',f);vv.addEventListener('scroll',()=>scrollTo(0,0))}
+// Layout is pinned to the dynamic viewport; inner screens handle their own scrolling.
 </script></body></html>
